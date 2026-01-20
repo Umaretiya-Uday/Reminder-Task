@@ -1,0 +1,8 @@
+<div class="clock-container" [class.fast]="timeService.isFast$ | async" (click)="toggleSpeed()">
+    <div class="time-display">
+        {{ timeService.currentTime$ | async | date:'mediumTime' }}
+    </div>
+    <div class="status-text">
+        {{ (timeService.isFast$ | async) ? 'FAST MODE (1m/s)' : 'LIVE TIME' }}
+    </div>
+</div>

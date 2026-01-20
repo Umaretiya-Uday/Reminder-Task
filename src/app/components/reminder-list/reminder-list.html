@@ -1,0 +1,28 @@
+<div class="reminder-container">
+    <div class="list-area">
+        <div *ngFor="let reminder of remindersWithStatus$ | async" class="reminder-item"
+            [class.strike-out]="reminder.isDue">
+            <span class="text">{{ reminder.text }}</span>
+            <span class="time">{{ reminder.dueTime | date:'shortTime' }}</span>
+        </div>
+
+        <div class="empty-state" *ngIf="(remindersWithStatus$ | async)?.length === 0">
+            No reminders set.
+        </div>
+    </div>
+
+    <div class="input-area">
+        <div class="input-row">
+            <input type="text" placeholder="Remind me to..." [(ngModel)]="newReminderText" class="text-input">
+
+            <div class="time-picker-wrapper">
+                <input type="time" [(ngModel)]="newReminderTime" class="time-input">
+                <span class="clock-icon">🕒</span>
+            </div>
+        </div>
+
+        <button class="add-btn" (click)="addReminder()" [disabled]="!newReminderText || !newReminderTime">
+            Add Reminder
+        </button>
+    </div>
+</div>
